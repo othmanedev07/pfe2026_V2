@@ -26,8 +26,8 @@ class LavageController extends Controller
         if (Auth::attempt($credentials)) {
             $request->session()->regenerate();
             return redirect()->intended('/page2'); // redirection après login
-
         }
+        
         return back()->withErrors(
             ['email' => 'Email ou mot de passe invalide']
         )->onlyInput('email');

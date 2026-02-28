@@ -3,6 +3,9 @@
 use App\Http\Controllers\LavageController;
 use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\Servivescontroller;
+use App\Http\Controllers\reservationcontroller;
+
 
 Route::get('/', function () {
     return view('welcome');
@@ -30,5 +33,12 @@ Route::middleware('auth')->group(function () {
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 });
+
+Route::get("/services",[Servivescontroller::class,"index"])->name("services.service");
+
+
+Route::get('/reservation/{id}', [reservationController::class, 'reserves']);
+Route::post('/reservation/store', [reservationcontroller::class, 'store'])->name('reservation.store');
+
 
 require __DIR__ . '/auth.php';

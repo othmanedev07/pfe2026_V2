@@ -9,6 +9,8 @@
 
 <body>
     <h1> Bonjour dans Page acceuil</h1>
+    <a href="/services">Nos services</a>
+    <a href="/reservation">Reserver votre place</a>
 
 
     <form method="POST" action="{{ route('logout') }}">

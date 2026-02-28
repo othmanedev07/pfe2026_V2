@@ -6,6 +6,8 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
+use App\Models\voitur;
+use App\Models\Reservation;
 
 class User extends Authenticatable
 {
@@ -25,6 +27,17 @@ class User extends Authenticatable
         'telephone',
         'role',
     ];
+
+    public function voitures()
+    {
+        return $this->hasMany(voiture::class);
+    }
+    
+    public function reservations()
+    {
+        return $this->hasMany(Reservation::class);
+    }
+
 
     /**
      * The attributes that should be hidden for serialization.
